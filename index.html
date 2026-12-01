@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEX RGB Converter</title>
+<style>
+body{font-family:Arial;background:#fdf2f8;padding:25px}
+main{max-width:450px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#be185d;color:white;border:0;cursor:pointer}
+#preview{height:100px;border-radius:8px;margin:15px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>HEX to RGB Converter</h1>
+<input id="hex" placeholder="Example: #3498db" value="#3498db">
+<button id="convert">Convert to RGB</button>
+<h3 id="result"></h3>
+<div id="preview"></div>
+<hr>
+<h2>RGB to HEX</h2>
+<input id="red" type="number" min="0" max="255" placeholder="Red">
+<input id="green" type="number" min="0" max="255" placeholder="Green">
+<input id="blue" type="number" min="0" max="255" placeholder="Blue">
+<button id="reverse">Convert to HEX</button>
+<h3 id="hexResult"></h3>
+</main>
+<script>
+const hex=document.getElementById("hex");
+const result=document.getElementById("result");
+const preview=document.getElementById("preview");
+
+document.getElementById("convert").onclick=()=>{
+const value=hex.value.trim();
+if(!/^#?[0-9a-fA-F]{6}$/.test(value)){
+result.textContent="Enter a valid six-digit HEX color.";
+return;
+}
+const clean=value.replace("#","");
+const r=parseInt(clean.slice(0,2),16);
+const g=parseInt(clean.slice(2,4),16);
+const b=parseInt(clean.slice(4,6),16);
+result.textContent=`RGB(${r}, ${g}, ${b})`;
+preview.style.backgroundColor="#"+clean;
+};
+document.getElementById("reverse").onclick=()=>{
+const values=["red","green","blue"].map(id=>document.getElementById(id).value);
+const nums=values.map(Number);
+if(values.some(v=>v==="")||nums.some(n=>!Number.isInteger(n)||n<0||n>255)){
+document.getElementById("hexResult").textContent="Enter RGB values from 0 to 255.";
+return;
+}
+document.getElementById("hexResult").textContent=
+"#"+nums.map(n=>n.toString(16).padStart(2,"0")).join("").toUpperCase();
+};
+document.getElementById("convert").click();
+</script>
+</main>
+</body>
+</html>
