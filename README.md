@@ -10,3 +10,5 @@ A simple tool for converting color values.
 
 ## Purpose
 To make color conversion easier.
+## Usage
+Enter a HEX or RGB color value to view its corresponding color format.
