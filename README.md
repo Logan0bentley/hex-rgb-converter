@@ -12,3 +12,5 @@ A simple tool for converting color values.
 To make color conversion easier.
 ## Usage
 Enter a HEX or RGB color value to view its corresponding color format.
+## Example
+Convert HEX #FF0000 into RGB (255, 0, 0).
